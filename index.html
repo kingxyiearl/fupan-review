@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日报</title>
+<style>
+  :root { --bg:#0f1117; --surface:#1a1d27; --border:#2d3248; --text:#e2e6f0; --text2:#9298b0; --accent:#5b7cfa; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); display:flex; justify-content:center; align-items:center; min-height:100vh; }
+  .container { max-width:600px; width:100%; padding:40px 20px; }
+  h1 { font-size:24px; text-align:center; margin-bottom:8px; }
+  h1 span { color:var(--accent); }
+  .sub { text-align:center; color:var(--text2); font-size:14px; margin-bottom:32px; }
+  .date-list { display:flex; flex-direction:column; gap:12px; }
+  .date-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; transition:all .15s; }
+  .date-card:hover { border-color:var(--accent); background:rgba(91,124,250,.05); }
+  .date-card .date { font-size:16px; font-weight:600; }
+  .date-card .day { font-size:13px; color:var(--text2); }
+  .date-card .arrow { color:var(--accent); font-size:20px; }
+  a { text-decoration:none; color:inherit; }
+  .footer { text-align:center; color:var(--text2); font-size:12px; margin-top:32px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1><span>复盘</span>日报</h1>
+  <div class="sub">每日市场复盘 · 情绪流分析</div>
+  <div class="date-list">
+    <a href="./2026-06-16.html">
+      <div class="date-card">
+        <div>
+          <div class="date">2026年6月16日</div>
+          <div class="day">周二 · 分歧前夜 · 盛龙4板·金钼81亿断板</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+    <a href="./2026-06-12.html">
+      <div class="date-card">
+        <div>
+          <div class="date">2026年6月12日</div>
+          <div class="day">周五 · 风格切换 · 旧核止跌新核反核</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+    <a href="./2026-06-11.html">
+      <div class="date-card">
+        <div>
+          <div class="date">2026年6月11日</div>
+          <div class="day">周四 · 退潮深度确认 · 极致分化</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+    <a href="./2026-06-10.html">
+      <div class="date-card">
+        <div>
+          <div class="date">2026年6月10日</div>
+          <div class="day">周三 · 混沌分歧 · 三重锁延续</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+    <a href="./2026-06-09.html">
+      <div class="date-card">
+        <div>
+          <div class="date">2026年6月9日</div>
+          <div class="day">周二 · 冰点 · 三重锁空仓</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+  </div>
+  <div class="footer">仅供学习参考，不构成投资建议</div>
+</div>
+</body>
+</html>

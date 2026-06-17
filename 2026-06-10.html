@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘日报 · 2026-06-10</title>
+<style>
+  :root { --bg:#0f1117; --surface:#1a1d27; --surface2:#242837; --border:#2d3248; --text:#e2e6f0; --text2:#9298b0; --accent:#5b7cfa; --green:#34d399; --red:#f87171; --orange:#fbbf24; --purple:#a78bfa; --sidebar-w:220px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+  .layout { display:flex; min-height:100vh; }
+  .sidebar { width:var(--sidebar-w); flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); position:sticky; top:0; height:100vh; display:flex; flex-direction:column; }
+  .sidebar-header { padding:18px 16px 12px; border-bottom:1px solid var(--border); }
+  .sidebar-header h1 { font-size:16px; font-weight:600; } .sidebar-header h1 span { color:var(--accent); }
+  .sidebar-header .date-label { font-size:12px; color:var(--text2); margin-top:2px; }
+  .sidebar-nav { flex:1; overflow-y:auto; padding:8px 0; }
+  .nav-divider { padding:14px 16px 6px; font-size:11px; color:var(--text2); text-transform:uppercase; letter-spacing:1px; font-weight:600; border-top:1px solid var(--border); }
+  .nav-divider:first-child { border-top:none; }
+  .nav-section { padding:0 8px; margin-bottom:2px; }
+  .nav-item { display:block; padding:8px 12px; border-radius:8px; font-size:13px; color:var(--text2); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-decoration:none; }
+  .nav-item:hover { background:var(--surface2); color:var(--text); }
+  .nav-item.active { background:rgba(91,124,250,.15); color:var(--accent); font-weight:500; }
+  .main { flex:1; padding:24px 32px; min-width:0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin-bottom:20px; }
+  .card-title { font-size:15px; font-weight:600; color:var(--accent); margin-bottom:12px; }
+  .section { display:none; } .section.active { display:block; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:500; }
+  .badge-green { background:rgba(52,211,153,.15); color:var(--green); } .badge-red { background:rgba(248,113,113,.15); color:var(--red); }
+  .badge-orange { background:rgba(251,191,36,.15); color:var(--orange); } .badge-purple { background:rgba(167,139,250,.15); color:var(--purple); }
+  .badge-blue { background:rgba(91,124,250,.15); color:var(--accent); } .badge-gray { background:rgba(146,152,176,.15); color:var(--text2); }
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(90px,1fr)); gap:8px; }
+  .stat-item { text-align:center; padding:8px; background:var(--surface2); border-radius:8px; }
+  .stat-item .num { font-size:20px; font-weight:700; } .stat-item .label { font-size:11px; color:var(--text2); margin-top:2px; }
+  .data-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .data-table th { text-align:left; color:var(--text2); font-weight:500; padding:7px 6px; border-bottom:1px solid var(--border); font-size:11px; }
+  .data-table td { padding:7px 6px; border-bottom:1px solid rgba(45,50,72,.4); }
+  .data-table tr:last-child td { border-bottom:none; } .data-table tr:hover td { background:rgba(91,124,250,.04); }
+  .down { color:var(--green); } .up { color:var(--red); }
+  .alert { padding:12px 16px; border-radius:8px; font-size:13px; margin-bottom:10px; }
+  .alert-danger { background:rgba(248,113,113,.08); border-left:3px solid var(--red); }
+  .alert-warn { background:rgba(251,191,36,.08); border-left:3px solid var(--orange); }
+  .alert-info { background:rgba(91,124,250,.08); border-left:3px solid var(--accent); }
+  .alert-green { background:rgba(52,211,153,.08); border-left:3px solid var(--green); }
+  .text-sm { font-size:12px; color:var(--text2); } .highlight { color:var(--orange); font-weight:600; }
+  .section-divider { margin:16px 0; border-top:1px solid var(--border); }
+  .method-card { background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+  ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+  @media(max-width:768px){ .layout{flex-direction:column} .sidebar{width:100%;height:auto;position:static} .main{padding:12px} }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar">
+  <div class="sidebar-header"><h1>复盘日报</h1><div class="date-label">2026年6月10日 · 周三</div></div>
+  <div class="sidebar-nav">
+    <div class="nav-divider">市场 · 情绪</div>
+    <div class="nav-section"><a class="nav-item" data-section="s-0">大盘概览</a></div>
+    <div class="nav-section"><a class="nav-item" data-section="s-5">情绪节奏</a></div>
+    <div class="nav-divider">锚定 · 选股</div>
+    <div class="nav-section"><a class="nav-item" data-section="s-2">情绪锚定</a></div>
+    <div class="nav-section"><a class="nav-item" data-section="s-3">连板接力</a></div>
+    <div class="nav-section"><a class="nav-item" data-section="s-4">板块轮动</a></div>
+    <div class="nav-divider">预警 · 预案</div>
+    <div class="nav-section"><a class="nav-item" data-section="s-7">风险提示</a></div>
+    <div class="nav-section"><a class="nav-item" data-section="s-12">明日预案</a></div>
+  </div>
+  <div style="padding:8px;text-align:center;font-size:11px;color:var(--text2);border-top:1px solid var(--border);"><a href="./" style="color:var(--accent)">返回列表</a></div>
+</nav>
+<main class="main"><div id="contentArea"></div></main>
+</div>
+<script>
+function h(s){return s==null?'—':s;}
+function chgR(c){return c==null?'—':(c>=0?'+'+c.toFixed(2)+'%':c.toFixed(2)+'%');}
+function pc(c){return c>=0?'up':'down';}
+
+var D = {
+  mkt: {
+    sh:{close:4010.03,open:3985.12,now:3993.23,chg:-0.42,hi:4006.31,lo:3963.44},
+    gem:{close:3961.75,open:3897.73,now:3854.79,chg:-2.70,hi:3928.36,lo:3818.31},
+    breadth:"823↑ / 1494↓",vol:"2.62万亿",limitUp:75,limitDown:62,
+    desc:"三大指数集体收跌，创业板领跌-2.70%%。涨停75/跌停62→赚钱与亏钱效应并存。宝鼎三日未正反馈→异动恐惧锁定。"
+  },
+  sent:{score:15,level:"混沌分歧",fenban:"约63%%",lianbanMax:4,jinjilv:"20%%",yiziBeihe:1,volNote:"缩量226亿→场外资金观望"},
+  anchors:[
+    {t:"①最高换手",n:"天娱数科(4板)",r:"弱转强→5博主关注",d:"竞价弱转强+8.87封板(+10%%)",s:"标准弱转强·有带动性",v:"分歧"},
+    {t:"①最高换手",n:"金安国纪(3板)",r:"炸板不放量→PCB方向",d:"3板炸板→板上换手",s:"比头铁·连板唯一量化",v:"分歧"},
+    {t:"②反包",n:"合锻智能",r:"错杀修复→n+n反包",d:"竞价抢至0轴→下午反包首板",s:"模仿金螳螂0428·绕异动首板",v:"超预期"},
+    {t:"③最大负反馈",n:"宝鼎科技",r:"200%%异动→三天未正反馈",d:"开跌停→冲-5%%熄火",s:"极限窗口→明天必须翻红",v:"严重不及"},
+    {t:"③最大负反馈",n:"泰和新材",r:"悟道板被板块反噬",d:"开在水下→光纤崩塌",s:"断板→止跌=旧方向释放",v:"失败"},
+    {t:"④断板人气",n:"大有能源",r:"断板第3天→旧核消化",d:"-3.23%%→冲高修复",s:"故意让节点",v:"符合"},
+    {t:"④断板人气",n:"辽能/豫能",r:"伴生逻辑未证伪",d:"辽能-1.79%%/豫能-2.55%%",s:"被动+证伪→新伴生给强度",v:"符合"},
+  ],
+  lianban:[
+    {tag:"badge-purple",lvl:"4板",n:"天娱数科",c:"002354",p:8.87,chg:10.05,hsl:21.2,amt:"29.9亿",mc:82,ft:"09:30",feng:"2.8亿",zb:25,div:1,prb:1,sc:66,topic:"物理AI·弱转强",loc:"辽宁"},
+    {tag:"badge-purple",lvl:"3板",n:"金安国纪",c:"002636",p:77.42,chg:10.00,hsl:5.30,amt:"29.53亿",mc:557,ft:"09:55",feng:"0.9亿",zb:0,div:1,prb:1,sc:72,topic:"PCB·炸板回封·连板唯一量化",loc:"上海"},
+    {tag:"badge-red",lvl:"3→断",n:"泰和新材",c:"002254",p:17.20,chg:-8.46,hsl:16.10,amt:"23.94亿",mc:149,ft:"—",feng:"—",zb:"—",div:0,prb:0,sc:"—",topic:"光纤·反噬断板",loc:"山东"},
+    {tag:"badge-blue",lvl:"2板",n:"宿迁联盛",c:"603065",p:11.44,chg:10.00,hsl:0.88,amt:"0.42亿",mc:48,ft:"09:25",feng:"加单·一字",zb:0,div:0,prb:0,sc:55,topic:"磷化铟·竞价最大单",loc:"江苏"},
+    {tag:"badge-blue",lvl:"2板",n:"康达新材",c:"002669",p:19.13,chg:10.01,hsl:25.62,amt:"14.23亿",mc:56,ft:"10:12",feng:"0.3亿",zb:5,div:1,prb:1,sc:58,topic:"覆铜板·卡位圣泉·高换手",loc:"上海"},
+    {tag:"badge-blue",lvl:"2板",n:"圣泉集团",c:"605589",p:60.10,chg:9.99,hsl:2.11,amt:"10.73亿",mc:509,ft:"09:25",feng:"一字·封单减小",zb:0,div:0,prb:0,sc:60,topic:"PCB上游·一字加速",loc:"山东"},
+    {tag:"badge-blue",lvl:"2板",n:"中化国际",c:"600500",p:6.55,chg:10.08,hsl:0.88,amt:"2.06亿",mc:234,ft:"09:25",feng:"一字",zb:0,div:0,prb:0,sc:50,topic:"环氧树脂·一字",loc:"上海"},
+    {tag:"badge-blue",lvl:"2板",n:"和远气体",c:"002971",p:47.95,chg:10.00,hsl:4.75,amt:"3.56亿",mc:75,ft:"09:25",feng:"一字",zb:0,div:0,prb:0,sc:52,topic:"电子特气·一字加速",loc:"湖北"},
+    {tag:"badge-gray",lvl:"2→断",n:"能科科技",c:"603859",p:57.65,chg:8.88,hsl:18.62,amt:"25.59亿",mc:137,ft:"—",feng:"—",zb:"—",div:0,prb:0,sc:"—",topic:"物理AI·未封板PASS",loc:"北京"},
+    {tag:"badge-gray",lvl:"2→断",n:"达实智能",c:"002421",p:5.43,chg:-4.74,hsl:37.15,amt:"41.46亿",mc:112,ft:"—",feng:"—",zb:"—",div:0,prb:0,sc:"—",topic:"物理AI·天量断板",loc:"广东"},
+  ],
+  sectors:[
+    {n:"半导体材料/PCB",sr:"5星",lead:"金安国纪(3板)+气派科技(20CM)",follow:"涨停多股·六氟化钨暴涨232%%",note:"唯一逆势走强方向→炒自主可控+涨价。高潮次日分歧。"},
+    {n:"物理AI/AI应用",sr:"3星",lead:"天娱数科(4板·弱转强)",follow:"南兴/南威(AI应用首板)",note:"分歧极大。5博主关注但3人明确不参与。"},
+    {n:"大金融",sr:"2星",lead:"保险/银行/证券护盘",follow:"中国人寿/厦门银行",note:"防御属性→持续性看指数能否企稳"},
+    {n:"光通信",sr:"退潮",lead:"—",follow:"天孚-7%%/中天-8%%/板块-5%%",note:"阴包阳退潮确认→不是抄底信号"},
+    {n:"煤炭/电力",sr:"退潮",lead:"—",follow:"协鑫能科跌停/京能电力跌停",note:"板块性退潮→已结束"},
+  ],
+  rhythm:{
+    stage:"混沌 · 昨日高潮今日分歧",
+    threeQ:[
+      {q:"① 有主线吗？",a:"无。半导体材料唯一逆势但非主升。旧主线光通信/电力退潮，新主线未确认。"},
+      {q:"② 是节点吗？",a:"非交易节点。三重锁(情绪端+窗口端+数据端)全触发。"},
+      {q:"③ 有买点吗？",a:"无确定性买点。三重锁=空仓日。持仓管理是仅有的操作。"}
+    ],
+    verdict:"混沌 · 三重锁空仓",
+    ops:"明天看宝鼎是否翻红(极限窗口)。合锻二连=逻辑成立/不二连=证伪。宗申SpaceX周五上市前减仓。"
+  },
+  consensus:"7/7一致：空仓/控仓。分歧仅在于趋势低吸vs连板空仓。核心：宝鼎三日未正反馈锁死风偏。",
+  risks:[
+    {lv:"高",item:"光通信阴包阳退潮",d:"天孚-7%%/中天-8%%→确认信号不是抄底"},
+    {lv:"高",item:"补涨风险·容易一起杀",d:"新细分带不动老主线→最终要一起崩"},
+    {lv:"中",item:"宝鼎三日未正反馈",d:"异动恐惧锁定→明天是极限窗口"},
+    {lv:"中",item:"缩量环境",d:"2.62万亿→场外资金观望"},
+    {lv:"低",item:"宿迁硬顶问询函",d:"回函出事=连锁反应"},
+  ],
+  yanbian:{q:[
+    {q:"建议休息",a:"短线不能拔高→再讨论也是无用功。空仓好处：新题材出来第一时间满仓怼。"},
+  ],note:"仅1道思考题·罕见给出休息建议"},
+  plan:{
+    mood:"三重锁触发=验证日。宝鼎翻红+合锻二连=锚定通过→风偏打开。全过=后天可做。",
+    canTrade:false,tradeReason:"三重锁：情绪端(宝鼎未正反馈)+窗口端(混沌关)+数据端(跌停62>40)",
+    rules:["明天=验证日","宝鼎翻红=一层通过/不翻红=冰点锁定","合锻二连=逻辑成立/不二连=清仓"],
+    watch:[
+      {n:"宝鼎科技(锚定)",r:"三天未正反馈→极限窗口→翻红=风偏打开",c:"翻红才是第一步"},
+      {n:"合锻智能(持仓)",r:"绕异动首板→二连=逻辑成立",c:"二连格局/不二连清仓"},
+      {n:"宗申动力(持仓)",r:"SpaceX周五上市→看承接",c:"不强→减至1.5层等周五节点"},
+      {n:"金安国纪(观察)",r:"连板唯一量化·缺情绪确认",c:"竞价≥+3%%+额>3亿+成交>21亿"},
+    ],
+    chongyidong:[],
+  huchi:"",
+  layers:[
+    {n:"情绪层",items:[{n:"宝鼎科技",c:"翻红=一层通过/不翻红=冰点锁定"}]},
+    {n:"逻辑层",items:[{n:"合锻智能",c:"二连=逻辑成立/不二连=证伪"},{n:"天娱数科",c:"5板弱转强放量=主线确认"}]},
+    {n:"数据层",items:[{n:"金安国纪",c:"竞价≥+3%+额>3亿+成交>21亿"}]}
+  ],
+  houtiPlan:[
+    {n:"金安国纪",r:"连板唯一量化·PCB方向龙头",c:"竞价≥+3%+额>3亿+成交>21亿",s:"观察池(待情绪确认)"},
+    {n:"合锻智能(持仓)",r:"绕异动首板→二连=逻辑成立",c:"二连格局/不二连清仓",s:"预案通过"},
+    {n:"宗申动力(持仓)",r:"SpaceX周五上市→看承接",c:"不强→减至1.5层",s:"预案通过"}
+  ],
+  houtiNote:"三重锁触发，无一等标的。金安观察池待三层全过后升级。",
+  summary:"三重锁空仓。明天是锚定验证日，不是交易执行日。"
+  }
+};
+
+var S={};
+function card(id,title,body){S[id]='<div class="card">'+(title?'<div class="card-title">'+title+'</div>':'')+body+'</div>';}
+
+card('s-0','大盘概览',
+  '<div class="stat-grid" style="margin-bottom:16px">'+
+    '<div class="stat-item"><div class="num down">'+D.mkt.sh.now.toFixed(0)+'</div><div class="label">上证指数</div></div>'+
+    '<div class="stat-item"><div class="num down">'+D.mkt.gem.now.toFixed(0)+'</div><div class="label">创业板指</div></div>'+
+    '<div class="stat-item"><div class="num" style="color:var(--red)">'+D.mkt.limitUp+'</div><div class="label">涨停</div></div>'+
+    '<div class="stat-item"><div class="num" style="color:var(--green)">'+D.mkt.limitDown+'</div><div class="label">跌停</div></div>'+
+    '<div class="stat-item"><div class="num">'+D.mkt.vol+'</div><div class="label">成交额</div></div>'+
+    '<div class="stat-item"><div class="num">'+D.sent.lianbanMax+'板</div><div class="label">最高连板</div></div>'+
+  '</div>'+
+  '<div class="stat-grid" style="margin-bottom:16px">'+
+    '<div class="stat-item"><div class="num" style="color:var(--red)">'+D.sent.score+'/100</div><div class="label">情绪分</div></div>'+
+    '<div class="stat-item"><div class="num">'+D.sent.fenban+'</div><div class="label">封板率</div></div>'+
+    '<div class="stat-item"><div class="num">'+D.sent.jinjilv+'</div><div class="label">晋级率</div></div>'+
+    '<div class="stat-item"><div class="num">'+D.sent.yiziBeihe+'只</div><div class="label">一字被核</div></div>'+
+  '</div>'+
+  '<table class="data-table"><thead><tr><th>指数</th><th>昨收</th><th>开盘</th><th>收盘</th><th style="text-align:right">涨跌</th><th>最高</th><th>最低</th></tr></thead><tbody>'+
+    '<tr><td>上证</td><td>'+D.mkt.sh.close.toFixed(0)+'</td><td>'+D.mkt.sh.open.toFixed(0)+'</td><td class="down">'+D.mkt.sh.now.toFixed(0)+'</td><td class="down" style="text-align:right">'+D.mkt.sh.chg+'%</td><td>'+D.mkt.sh.hi+'</td><td>'+D.mkt.sh.lo+'</td></tr>'+
+    '<tr><td>创业板</td><td>'+D.mkt.gem.close.toFixed(0)+'</td><td>'+D.mkt.gem.open.toFixed(0)+'</td><td class="down">'+D.mkt.gem.now.toFixed(0)+'</td><td class="down" style="text-align:right">'+D.mkt.gem.chg+'%</td><td>'+D.mkt.gem.hi+'</td><td>'+D.mkt.gem.lo+'</td></tr>'+
+  '</tbody></table>'+
+  '<div class="alert alert-danger" style="margin-top:12px">'+D.mkt.desc+'</div>'
+);
+
+card('s-5','情绪节奏 · 三问判定',
+  D.rhythm.threeQ.map(function(q){return '<div class="alert '+(q.a.indexOf('无')>=0?'alert-danger':'alert-green')+'"><b>'+q.q+'</b><br>'+q.a+'</div>';}).join('')+
+  '<div class="section-divider"></div>'+
+  '<div style="font-size:18px;font-weight:700;color:var(--red);margin-bottom:8px">'+D.rhythm.verdict+'</div>'+
+  '<div class="alert alert-danger">'+D.rhythm.ops+'</div>'
+);
+
+card('s-2','情绪锚定（四类框架）',
+  '<table class="data-table"><thead><tr><th>类型</th><th>标的</th><th>角色</th><th>今日表现</th><th>信号</th><th>判定</th></tr></thead><tbody>'+
+  D.anchors.map(function(a){return '<tr><td>'+a.t+'</td><td><b>'+a.n+'</b></td><td>'+a.r+'</td><td class="text-sm">'+a.d+'</td><td>'+a.s+'</td><td>'+a.v+'</td></tr>';}).join('')+
+  '</tbody></table>'
+);
+
+card('s-3','连板接力 · 全梯队',
+  '<div class="text-sm" style="margin-bottom:8px">连板10只 | 晋级率14.28% | 空间板6→3断崖 | 2板为大有断板首阴节点票</div>'+
+  '<table class="data-table"><thead><tr><th>梯队</th><th>标的</th><th>地域</th><th style="text-align:right">现价</th><th style="text-align:right">涨跌</th><th style="text-align:right">换手</th><th>首封</th><th>封单</th><th style="text-align:center">炸</th><th style="text-align:center">分歧</th><th style="text-align:center">试盘</th><th style="text-align:center">综合</th><th>题材</th></tr></thead><tbody>'+
+  D.lianban.map(function(s){
+    return '<tr><td><span class="badge '+s.tag+'">'+s.lvl+'</span></td><td><b>'+s.n+'</b></td><td>'+s.loc+'</td><td style="text-align:right" class="'+pc(s.chg||0)+'">'+h(s.p)+'</td><td style="text-align:right">'+chgR(s.chg)+'</td><td style="text-align:right">'+h(s.hsl)+'%</td><td class="text-sm">'+h(s.ft)+'</td><td>'+h(s.feng)+'</td><td style="text-align:center">'+h(s.zb)+'</td><td style="text-align:center">'+h(s.div)+'</td><td style="text-align:center">'+h(s.prb)+'</td><td style="text-align:center"><b>'+h(s.sc)+'</b></td><td>'+s.topic+'</td></tr>';
+  }).join('')+
+  '</tbody></table>'+
+  '<div class="alert alert-info" style="margin-top:8px;font-size:12px">能科科技涨+8.88%未封板→梯队淘汰。达实智能换手37.15%天量断板。天娱炸25次分歧极大。宿迁/圣泉/中化/和远一字无分歧。</div>'
+);
+
+card('s-4','板块轮动',
+  '<table class="data-table"><thead><tr><th>板块</th><th style="text-align:center">强度</th><th>龙头</th><th>跟风/中军</th><th>备注</th></tr></thead><tbody>'+
+  D.sectors.map(function(s){return '<tr><td><b>'+s.n+'</b></td><td style="text-align:center">'+s.sr+'</td><td>'+s.lead+'</td><td>'+s.follow+'</td><td class="text-sm">'+s.note+'</td></tr>';}).join('')+
+  '</tbody></table>'
+);
+
+card('s-7','风险提示',
+  '<table class="data-table"><thead><tr><th>等级</th><th>风险项</th><th>详情</th></tr></thead><tbody>'+
+  D.risks.map(function(r){return '<tr><td><span class="badge '+(r.lv.indexOf('高')>=0?'badge-red':r.lv.indexOf('中')>=0?'badge-orange':'badge-gray')+'">'+r.lv+'</span></td><td><b>'+r.item+'</b></td><td class="text-sm">'+r.d+'</td></tr>';}).join('')+
+  '</tbody></table>'
+);
+
+card('s-12','明日预案 · 锚定验证日',
+  '<div class="alert alert-warn"><b>定调：</b>'+D.plan.mood+'</div>'+
+  '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span style="font-size:14px;font-weight:600">能不能做？</span><span class="badge '+(D.plan.canTrade?'badge-green':'badge-red')+'">'+(D.plan.canTrade?'可做':'不建议')+'</span><span class="text-sm">—— '+D.plan.tradeReason+'</span></div>'+
+  '<div class="section-divider"></div>'+
+  '<div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--accent)">三层验证信号（全过=冰点结束）</div>'+
+  D.plan.layers.map(function(layer){
+    var h='<div class="method-card"><b>'+layer.n+'</b>';
+    h+='<table class="data-table" style="margin-top:6px"><thead><tr><th>标的</th><th>通过条件</th></tr></thead><tbody>';
+    layer.items.forEach(function(item){h+='<tr><td><b>'+item.n+'</b></td><td class="highlight">'+item.c+'</td></tr>';});
+    h+='</tbody></table></div>';
+    return h;
+  }).join('')+
+  '<div class="section-divider"></div>'+
+  '<div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--accent)">三层全过后·D+1预案</div>'+
+  '<table class="data-table"><thead><tr><th>标的</th><th>逻辑</th><th>量化条件</th><th>状态</th></tr></thead><tbody>'+
+  D.plan.houtiPlan.map(function(p){return '<tr><td><b>'+p.n+'</b></td><td class="text-sm">'+p.r+'</td><td>'+p.c+'</td><td>'+(p.s||'预案通过')+'</td></tr>';}).join('')+
+  '</tbody></table>'+
+  '<div class="text-sm" style="margin-top:4px">'+D.plan.houtiNote+'</div>'+
+  '<div class="section-divider"></div>'+
+  '<div class="alert alert-danger"><b>'+D.plan.summary+'</b></div>'+
+  '<div style="font-size:13px;margin-top:8px">'+D.plan.rules.map(function(r,i){return (i+1)+'. '+r+'<br>';}).join('')+'</div>'
+);
+
+(function(){
+  var nav=document.querySelectorAll('.nav-item'),area=document.getElementById('contentArea');
+  function show(id){nav.forEach(function(n){n.classList.remove('active');});var n=document.querySelector('.nav-item[data-section="'+id+'"]');if(n)n.classList.add('active');area.innerHTML=S[id]||'';}
+  nav.forEach(function(e){e.addEventListener('click',function(ev){ev.preventDefault();show(this.getAttribute('data-section'));});});
+  show('s-0');
+})();
+</script>
+</body>
+</html>
